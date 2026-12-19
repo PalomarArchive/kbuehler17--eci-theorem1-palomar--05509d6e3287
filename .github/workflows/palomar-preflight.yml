@@ -1,0 +1,25 @@
+name: Palomar preflight (ECI Theorem 1)
+
+on:
+  workflow_dispatch:
+    inputs:
+      expected_commit:
+        description: Full commit SHA expected at the head of main
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  palomar-preflight:
+    if: ${{ github.repository == 'kbuehler17/eci-theorem1-palomar' && github.ref == 'refs/heads/main' && github.sha == inputs.expected_commit }}
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@caa497978142027688f3644be6a876fc0a797180
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: caa497978142027688f3644be6a876fc0a797180
+      request_id: ecithm1check
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'
