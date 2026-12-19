@@ -1,0 +1,57 @@
+version: 'v0.4'
+project:
+  name: 'Theorem 1: bounds for even-cycle-intersecting families of permutations'
+  description: >-
+    Let n ≥ 3 be an integer that is not a power of two. A family F of
+    permutations in S_n is even-cycle-intersecting if a⁻¹b has a cycle of even
+    length for all distinct a, b in F. Then |F| ≤ 2^(n−2), and its even and odd
+    parts each have at most 2^(n−3) members. This formalizes all three bounds
+    in Theorem 1 of Kevin Buehler's Zenodo preprint (version 9). The proof selects
+    an odd prime dividing n and uses a rank argument over the corresponding
+    finite field with Clifford-algebra operators.
+  authors: ['Kevin Buehler']
+  responsible_maintainers: ['Kevin Buehler']
+  license: 'Apache-2.0'
+classification:
+  arxiv: ['math.CO']
+  msc2020: ['05D05', '20B30']
+sources:
+  - title: 'Even-cycle-intersecting families of permutations: the upper bound 2^(n−2) and exact values'
+    authors: ['Kevin Buehler']
+    type: 'paper'
+    id: 'https://doi.org/10.5281/zenodo.25393292'
+    relationship: 'formalizes'
+    note: 'Version 9, Theorem 1 (the total bound and both parity bounds). The original Lean proof is ECI.thmA at GitHub commit e000665e643b3edfd4eba5d06e007184da7d9ade.'
+  - title: 'An Eventown Result for Permutations'
+    authors: ['Nathan Lindzey']
+    type: 'paper'
+    id: 'https://arxiv.org/abs/2601.12613'
+    relationship: 'background'
+    note: 'Proves the general 2^(n−1) bound. Credited as background rather than as a source for the improved bound proved here.'
+related_formalizations:
+  - id: 'https://palomar-registry.org/entry?id=PALOMAR-2026-11-29-000111&version=1'
+    relationship: 'other'
+    note: 'Alexander Wilms formalizes a 32-member family in S_7, giving the separate lower bound at n = 7. This submission proves an upper bound and does not re-register that construction.'
+status:
+  scope: 'One compared declaration formalizing the total bound and both parity bounds in Theorem 1. No later theorem or exact-value claim is part of the comparison.'
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+automation:
+  methods:
+    - method: 'agent'
+      tool_setup: 'AI-assisted proof development in the original preprint; AI-assisted Lean module port and submission packaging.'
+  notes: 'Kevin Buehler is the human author and responsible maintainer. Lean and Comparator checks do not constitute human peer review.'
+fidelity:
+  divergences: 'None intended. The Challenge states the ECI hypothesis using even point-period and states both parity bounds explicitly. The Solution applies the published ECI.thmA and reconciles only the choice of decidability witness for the two filters.'
+review:
+  status: 'agent-reviewed'
+  notes: 'The private package built with the pinned Lean toolchain and cached pinned dependencies. Local Comparator accepted fresh Challenge and Solution exports and checked the statement, permitted axioms, and six bundled kernel modes. No Palomar preflight, editorial review, or human peer review has been run for this package.'
+alignment:
+  namespace: 'ECIRegistration'
+  statements:
+    - source: 'Buehler, Zenodo version 9, Theorem 1'
+      lean: 'ECIRegistration.theorem1'
+      module: 'Challenge'
+      status: 'proved'
+      note: 'The Solution delegates to ECI.thmA. This is the conjunction of the total bound and the bounds on even and odd members.'
