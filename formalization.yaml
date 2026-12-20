@@ -46,7 +46,8 @@ fidelity:
   divergences: 'None intended. The Challenge states the ECI hypothesis using even point-period and states both parity bounds explicitly. The Solution applies the published ECI.thmA and reconciles only the choice of decidability witness for the two filters.'
 review:
   status: 'agent-reviewed'
-  notes: 'The private package built with the pinned Lean toolchain and cached pinned dependencies. Local Comparator accepted fresh Challenge and Solution exports and checked the statement, permitted axioms, and six bundled kernel modes. No Palomar preflight, editorial review, or human peer review has been run for this package.'
+  notes: >-
+    A separate AI reviewer compared ECIRegistration.theorem1 in Challenge.lean at commit 50ced26a2662125b2e12ad96b4cee3edcbb459d8 with Theorem 1 of the published Zenodo v9 manuscript. The hypotheses and all three bounds (total, even, and odd) matched. From a fresh checkout, the reviewer downloaded the pinned Mathlib cache and ran lake build Challenge Solution with Lean 4.37.0-rc2; both targets built, with only the intentional sorry warning in Challenge.lean. Separately, the Palomar mechanical preflight on that commit passed with con-ron and NanoDa. No human peer review was performed.
 alignment:
   namespace: 'ECIRegistration'
   statements:
