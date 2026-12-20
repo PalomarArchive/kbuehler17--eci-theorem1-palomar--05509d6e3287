@@ -29,6 +29,9 @@ sources:
     relationship: 'background'
     note: 'Proves the general 2^(n−1) bound. Credited as background rather than as a source for the improved bound proved here.'
 related_formalizations:
+  - id: 'https://github.com/kbuehler17/eci-lean/commit/e000665e643b3edfd4eba5d06e007184da7d9ade'
+    relationship: 'adapts'
+    note: 'This package ports and reuses the upper-bound proof ECI.thmA from the pinned eci-lean development, covering the total, even, and odd bounds in Theorem 1.'
   - id: 'https://palomar-registry.org/entry?id=PALOMAR-2026-11-29-000111&version=1'
     relationship: 'other'
     note: 'Alexander Wilms formalizes a 32-member family in S_7, giving the separate lower bound at n = 7. This submission proves an upper bound and does not re-register that construction.'
